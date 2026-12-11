@@ -117,7 +117,8 @@ RN-specific rules on top of the base set:
 ## What it enforces (intent, not the full list — read `src/`)
 
 - `local/no-direct-query-in-components` — hooks own all data-fetching
-- `max-lines` (300 for `.tsx`, 200 for `use[A-Z]*.ts`) — split components, extract hooks
+- `max-lines` (300 for `.tsx`, 200 for `use-*.ts` and `use[A-Z]*.ts`) — split components, extract
+  hooks
 - `console.*` — not linted where Datadog RUM forwards browser console (base and Client Components);
   the Next.js and TanStack Start flavors still forbid it on the server, where RUM's console
   forwarding doesn't reach. React Native is likewise unlinted, but its stack rules require routing

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import { Linter } from 'eslint';
 import { URL } from 'node:url';
 
 import eslintConfig from '../packages/eslint-config/src/index.js';
@@ -52,6 +53,28 @@ test('eslint config carries the full org rule set from react-base RULES.md', () 
   // Base is Vite/plain React — fully client-side, and Datadog RUM forwards browser
   // console output, so no-console doesn't apply here.
   assert.ok(!('no-console' in allRules), 'base flavor must not enable no-console');
+});
+
+const linesOfCode = count =>
+  Array.from({ length: count }, (_, i) => `export const v${i} = ${i};`).join('\n');
+const maxLinesWarnings = (filename, count) =>
+  new Linter({ configType: 'flat' })
+    .verify(linesOfCode(count), eslintConfig, filename)
+    .filter(message => message.ruleId === 'max-lines');
+
+test('hook file cap of 200 lines fires on a kebab-case hook file', () => {
+  const warnings = maxLinesWarnings('src/features/orders/use-orders.ts', 201);
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0].severity, 1);
+  assert.equal(maxLinesWarnings('src/features/orders/use-orders.ts', 200).length, 0);
+});
+
+test('hook file cap of 200 lines still fires on a camelCase hook file', () => {
+  assert.equal(maxLinesWarnings('src/features/orders/useOrders.ts', 201).length, 1);
+});
+
+test('hook file cap of 200 lines leaves a non-hook module such as users.ts alone', () => {
+  assert.equal(maxLinesWarnings('src/features/orders/users.ts', 201).length, 0);
 });
 
 test('tanstack-start flavor extends the base config', () => {
