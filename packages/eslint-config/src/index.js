@@ -96,8 +96,9 @@ export default [
     }
   },
   {
-    // Hook files ≤ 200 lines (use[A-Z] so api modules like users.ts don't match)
-    files: ['**/use[A-Z]*.ts'],
+    // Hook files ≤ 200 lines. use- (kebab-case, as NAMING.md requires) and use[A-Z] (camelCase)
+    // keep api modules like users.ts out
+    files: ['**/use-*.ts', '**/use[A-Z]*.ts'],
     rules: {
       'max-lines': ['warn', { max: 200, skipBlankLines: true, skipComments: true }]
     }
