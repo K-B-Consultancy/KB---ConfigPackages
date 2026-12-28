@@ -39,6 +39,12 @@ export { default } from '@k-b-consultancy/prettier-config';
 
 Path aliases (`baseUrl`/`paths`) are app-owned — the shared base deliberately carries none.
 
+## Licence
+
+Source-available, not open source. Free for small businesses (PolyForm Small Business 1.0.0),
+individuals and K.B Consultancy clients. Larger organisations that are not clients pay a
+contribution. See [`LICENSE`](./LICENSE). Versions up to 1.3.6 stay MIT.
+
 ## Release and publishing
 
 All packages are versioned in **lockstep** with the root `package.json` — every release bumps every
