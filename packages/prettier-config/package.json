@@ -1,6 +1,7 @@
 {
   "name": "@k-b-consultancy/prettier-config",
   "version": "1.3.6",
+  "license": "SEE LICENSE IN LICENSE",
   "private": false,
   "publishConfig": {
     "access": "public"

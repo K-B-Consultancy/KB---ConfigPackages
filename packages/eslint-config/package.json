@@ -24,6 +24,7 @@
   "files": [
     "src"
   ],
+  "license": "SEE LICENSE IN LICENSE",
   "main": "src/index.js",
   "name": "@k-b-consultancy/eslint-config",
   "peerDependencies": {
