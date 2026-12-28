@@ -107,7 +107,7 @@ jobs:
       # Already-published versions are skipped, so re-runs stay safe.
       - name: Stage packages for publishing
         run: |
-          for t in tarballs/*.tgz; do
+          for t in ./tarballs/*.tgz; do
             NAME="$(tar -xzOf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).name')"
             VERSION="$(tar -xzOf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')"
             if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
